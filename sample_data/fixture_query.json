@@ -1,0 +1,26 @@
+{
+  "query": "找 Φ２５．４mm ±０．１mm AR，排除裸片",
+  "aliases": {
+    "ar": [
+      "AR",
+      "增透"
+    ],
+    "bare": [
+      "裸片",
+      "无膜"
+    ],
+    "mirror": [
+      "反射"
+    ],
+    "legacy": [
+      "增透"
+    ]
+  },
+  "allowed_diameters": [
+    25.4,
+    30,
+    50.8
+  ],
+  "minimum_tolerance": 0.02,
+  "maximum_tolerance": 0.25
+}

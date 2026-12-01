@@ -1,0 +1,74 @@
+{
+  "aliases": {
+    "ar": [
+      "AR",
+      "增透"
+    ],
+    "bare": [
+      "裸片",
+      "无膜"
+    ],
+    "mirror": [
+      "反射"
+    ]
+  },
+  "allowed_diameters": [
+    25.4,
+    30,
+    50.8
+  ],
+  "minimum_tolerance": 0.02,
+  "maximum_tolerance": 0.25,
+  "batches": [
+    {
+      "batch_id": "B-001",
+      "orders": [
+        {
+          "order_id": "O-101",
+          "quantity": 2,
+          "query": "找直径 25.4mm ±0.1mm AR 或 反射"
+        },
+        {
+          "order_id": "O-102",
+          "quantity": 2,
+          "query": "找直径 25.4mm ±0.1mm AR，排除裸片"
+        }
+      ]
+    },
+    {
+      "batch_id": "B-002",
+      "orders": [
+        {
+          "order_id": "O-103",
+          "quantity": 3,
+          "query": "找直径 25.4mm ±0.1mm AR"
+        },
+        {
+          "order_id": "O-104",
+          "quantity": 2,
+          "query": "找直径 50.8mm ±0.1mm AR"
+        }
+      ]
+    }
+  ],
+  "stock": [
+    {
+      "lot_id": "LOT-AR-254",
+      "nominal_diameter_mm": 25.4,
+      "surface": "ar",
+      "quantity": 2
+    },
+    {
+      "lot_id": "LOT-MIR-254",
+      "nominal_diameter_mm": 25.4,
+      "surface": "mirror",
+      "quantity": 2
+    },
+    {
+      "lot_id": "LOT-AR-508",
+      "nominal_diameter_mm": 50.8,
+      "surface": "ar",
+      "quantity": 4
+    }
+  ]
+}

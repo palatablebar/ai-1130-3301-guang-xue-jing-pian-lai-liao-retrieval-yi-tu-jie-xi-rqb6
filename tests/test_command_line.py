@@ -57,6 +57,18 @@ def test_inspect_subcommand_lists_independent_stage_outputs(capsys):
     assert artifact["outputs"] == sorted(artifact["data"])
 
 
+def test_allocate_subcommand_issues_stock_for_urgent_orders(capsys):
+    from fixture_query.allocation import allocate
+    from fixture_query.documents import read_scenario
+
+    status = main(["allocate-orders", "--case", "urgent", "--summary"])
+    output = json.loads(capsys.readouterr().out)
+    assert status == 0
+    assert set(output) == {"completed", "result", "receipt_sha256"}
+    assert output["result"] == allocate(read_scenario("urgent"))["result"]
+    assert output["result"]["decision"] == "PARTIAL_ISSUE"
+
+
 import io
 
 import pytest

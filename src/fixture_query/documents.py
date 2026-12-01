@@ -4,7 +4,11 @@ import json
 import os
 
 
-SCENARIOS = dict(regular="fixture_query.json", exception="fixture_query_exception.json")
+SCENARIOS = dict(
+    regular="fixture_query.json",
+    exception="fixture_query_exception.json",
+    urgent="urgent_orders.json",
+)
 DEFAULT_DIR = Path(__file__).resolve().parents[2] / "sample_data"
 MAX_DOCUMENT_CHARS = 1_000_000
 

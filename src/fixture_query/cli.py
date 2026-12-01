@@ -7,6 +7,8 @@ from .documents import DocumentError, SCENARIOS, read_file, read_scenario, read_
 from .receipt import verify
 from .workflow import STAGES, WorkflowError, probe, run
 
+ALLOCATION_CHOICES = ("urgent",)
+
 
 def parser() -> ArgumentParser:
     root = ArgumentParser(description="光学镜片来料检索意图解析")
@@ -17,6 +19,11 @@ def parser() -> ArgumentParser:
     data.add_argument("--input", help="JSON 路径，或 - 读取标准输入")
     resolve.add_argument("--stop-at", choices=STAGES)
     resolve.add_argument("--summary", action="store_true", help="只显示决策及核对指纹")
+    allocate = commands.add_parser("allocate-orders", help="签发急单的库存分配")
+    data = allocate.add_mutually_exclusive_group()
+    data.add_argument("--case", choices=ALLOCATION_CHOICES, default="urgent")
+    data.add_argument("--input", help="JSON 路径，或 - 读取标准输入")
+    allocate.add_argument("--summary", action="store_true", help="只显示决策及核对指纹")
     stage = commands.add_parser("inspect", help="独立运行某个业务阶段")
     stage.add_argument("stage", choices=STAGES)
     stage.add_argument("--input", type=Path)
@@ -26,15 +33,23 @@ def parser() -> ArgumentParser:
     return root
 
 
+def _load(args) -> dict:
+    if args.input == "-":
+        return read_stream(sys.stdin)
+    if args.input:
+        return read_file(Path(args.input))
+    return read_scenario(args.case)
+
+
 def main(argv=None) -> int:
     args = parser().parse_args(argv)
     try:
         if args.command == "clarify-lens":
-            if args.input == "-":
-                values = read_stream(sys.stdin)
-            else:
-                values = read_file(Path(args.input)) if args.input else read_scenario(args.case)
-            output = run(values, stop_at=args.stop_at)
+            output = run(_load(args), stop_at=args.stop_at)
+            if args.summary:
+                output = {key: output[key] for key in ("completed", "result", "receipt_sha256")}
+        elif args.command == "allocate-orders":
+            output = run(_load(args))
             if args.summary:
                 output = {key: output[key] for key in ("completed", "result", "receipt_sha256")}
         elif args.command == "inspect":

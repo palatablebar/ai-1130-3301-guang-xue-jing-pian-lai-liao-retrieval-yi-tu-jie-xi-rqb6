@@ -47,7 +47,22 @@ def check_envelope(values: dict) -> None:
         raise WorkflowError("INVALID_DOCUMENT", fields=issues)
 
 
+def allocation_like(values: dict) -> bool:
+    """单据带急单批次或现货批次时走库存分配入口。"""
+    return "batches" in values or "stock" in values
+
+
+def dispatch(values: dict) -> dict:
+    from .allocation import allocate
+
+    return allocate(values)
+
+
 def run(values: dict, *, stop_at: str | None = None) -> dict:
+    if allocation_like(values):
+        if stop_at is not None:
+            raise WorkflowError("UNKNOWN_STAGE", stop_at)
+        return dispatch(values)
     check_envelope(values)
     if stop_at is not None and stop_at not in STAGES:
         raise WorkflowError("UNKNOWN_STAGE", stop_at)
